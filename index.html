@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federico Tulipano - Portfolio</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Iosevka Charon", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 300;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            transition: all 0.4s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ecf0f1;
+        }
+
+        body.dark-mode h1,
+        body.dark-mode .subtitle {
+            color: #ecf0f1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin: 20px 0 8px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #ecf0f1;
+            margin-bottom: 20px;
+        }
+
+        .theme-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            color: #333;
+            text-decoration: none;
+            padding: 16px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .btn-instagram { background: #764ba2; color: white; }
+        .btn-github { background: #2c3e50; color: white; }
+        .btn-linkedin { background: #0077b5; color: white; }
+        .btn-tiktok { background: black; color: white; }
+        .btn-email { background: #e67e22; color: white; }
+
+        footer {
+            margin-top: 40px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://drive.google.com/uc?export=view&id=1rRFB8k2lSbOfIsIyxnLF10ltZv5bcP4e"
+         alt="Profilo Federico Tulipano"
+         class="profile-img">
+
+    <h1>Federico Tulipano</h1>
+    <p class="subtitle">Studente presso l'Istituto Torricelli | Appassionato di calcio</p>
+
+    <button id="theme-toggle" class="theme-btn">🌙 Modalità Notte</button>
+</header>
+
+<main class="container">
+    <a href="https://instagram.com/fedetuli_/" target="_blank" class="btn btn-instagram">
+        <i class="fab fa-instagram"></i> Seguimi su Instagram
+    </a>
+
+    <a href="https://github.com/Tuli0070HTML" target="_blank" class="btn btn-github">
+        <i class="fab fa-github"></i> I miei progetti GitHub
+    </a>
+
+    <a href="https://linkedin.com" target="_blank" class="btn btn-linkedin">
+        <i class="fab fa-linkedin"></i> Profilo Professionale
+    </a>
+
+    <a href="https://tiktok.com/@federicotulipano" target="_blank" class="btn btn-tiktok">
+        <i class="fab fa-tiktok"></i> Seguimi su TikTok
+    </a>
+
+    <a href="mailto:feddix6117@gmail.com" class="btn btn-email">
+        <i class="fas fa-envelope"></i> Inviami una Email
+    </a>
+</main>
+
+<footer>
+    <p>Realizzato con ❤️ per il corso di Informatica</p>
+</footer>
+
+<script>
+    const pulsante = document.getElementById('theme-toggle');
+    const corpo = document.body;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const temaSalvato = localStorage.getItem('tema');
+        if (temaSalvato === 'dark') {
+            corpo.classList.add('dark-mode');
+            pulsante.innerText = "☀️ Modalità Luce";
+        }
+    });
+
+    pulsante.addEventListener('click', () => {
+        corpo.classList.toggle('dark-mode');
+
+        if (corpo.classList.contains('dark-mode')) {
+            pulsante.innerText = "☀️ Modalità Luce";
+            localStorage.setItem('tema', 'dark');
+        } else {
+            pulsante.innerText = "🌙 Modalità Notte";
+            localStorage.setItem('tema', 'light');
+        }
+    });
+</script>
+
+</body>
+</html>
