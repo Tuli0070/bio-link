@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it"> 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Federico Tulipano - Portfolio</title>
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <style>
         * {
             margin: 0;
@@ -30,6 +29,7 @@
             transition: all 0.4s ease;
         }
 
+        /* MODALITÀ NOTTE */
         body.dark-mode {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             color: #ecf0f1;
@@ -40,6 +40,11 @@
             color: #ecf0f1;
         }
 
+        body.dark-mode h2 {
+            color: #ecf0f1;
+        }
+
+        /* STILE INTESTAZIONE */
         header {
             text-align: center;
             margin-bottom: 30px;
@@ -65,14 +70,25 @@
             font-size: 28px;
             font-weight: 700;
             color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-align: center;
         }
 
         .subtitle {
             font-size: 14px;
             color: #ecf0f1;
             margin-bottom: 20px;
+            opacity: 0.9;
         }
 
+        /* BOTTONE TEMA */
         .theme-btn {
             background-color: rgba(255, 255, 255, 0.2);
             border: 2px solid white;
@@ -80,13 +96,148 @@
             padding: 10px 20px;
             border-radius: 25px;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
+        .theme-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-mode .theme-btn {
+            border-color: #64b5f6;
+        }
+
+        /* IL CONTENITORE PRINCIPALE */
         .container {
             width: 100%;
             max-width: 420px;
+            margin-top: 20px;
         }
 
+        /* SEZIONI */
+        .social-section,
+        .info-section,
+        .contact-section,
+        .navigation-links {
+            margin-bottom: 30px;
+        }
+
+        /* TABELLA */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border: 3px solid #667eea;
+        }
+
+        body.dark-mode .schedule-table {
+            background-color: #2d3436;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border-color: #64b5f6;
+        }
+
+        /* INTESTAZIONE TABELLA */
+        .schedule-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .schedule-table th {
+            padding: 16px;
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        body.dark-mode .schedule-table thead {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        /* RIGHE TABELLA */
+        .schedule-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .schedule-table tbody tr {
+            border-bottom-color: #444;
+        }
+
+        .schedule-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        body.dark-mode .schedule-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        /* CELLE TABELLA */
+        .schedule-table td {
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        body.dark-mode .schedule-table td {
+            color: #ecf0f1;
+        }
+
+        /* STILE FORM */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            background-color: white;
+            color: #2c3e50;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background-color: #2d3436;
+            color: #ecf0f1;
+            border-color: #444;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        /* BOTTONI */
         .btn {
             display: flex;
             align-items: center;
@@ -94,39 +245,147 @@
             background-color: #ffffff;
             color: #333;
             text-decoration: none;
-            padding: 16px;
+            padding: 16px 20px;
             margin-bottom: 14px;
             border-radius: 14px;
+            border: none;
             font-weight: 600;
-            transition: 0.3s;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn i {
+            margin-right: 12px;
+            font-size: 1.4rem;
         }
 
         .btn:hover {
             transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .btn i {
-            margin-right: 10px;
+        body.dark-mode .btn {
+            background-color: #2d3436;
+            color: #ecf0f1;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
-        .btn-instagram { background: #764ba2; color: white; }
-        .btn-github { background: #2c3e50; color: white; }
-        .btn-linkedin { background: #0077b5; color: white; }
-        .btn-tiktok { background: black; color: white; }
-        .btn-email { background: #e67e22; color: white; }
+        body.dark-mode .btn:hover {
+            background-color: #353b41;
+        }
 
+        /* COLORI SPECIFICI PER SOCIAL */
+        .btn-instagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-instagram:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-github {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .btn-github:hover {
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.4);
+        }
+
+        .btn-linkedin {
+            background: linear-gradient(135deg, #0077b5 0%, #005885 100%);
+            color: white;
+        }
+
+        .btn-linkedin:hover {
+            box-shadow: 0 8px 25px rgba(0, 119, 181, 0.4);
+        }
+
+        .btn-tiktok {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+        }
+
+        .btn-tiktok:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+        }
+
+        .btn-email:hover {
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        body.dark-mode .btn-instagram,
+        body.dark-mode .btn-github,
+        body.dark-mode .btn-linkedin,
+        body.dark-mode .btn-tiktok,
+        body.dark-mode .btn-email,
+        body.dark-mode .btn-submit {
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
         footer {
             margin-top: 40px;
-            color: white;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        body.dark-mode footer {
+            color: rgba(236, 240, 241, 0.7);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 14px 18px;
+                font-size: 14px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 
 <body>
-
 <header>
-    <img src="https://drive.google.com/uc?export=view&id=1rRFB8k2lSbOfIsIyxnLF10ltZv5bcP4e"
-         alt="Profilo Federico Tulipano"
+    <img src="https://imgur.com/uWLP3x1.jpg" 
          class="profile-img">
 
     <h1>Federico Tulipano</h1>
@@ -136,25 +395,149 @@
 </header>
 
 <main class="container">
+
+<!-- SOCIAL -->
+<section class="social-section">
+    <h2><i class="fas fa-share-alt"></i> Seguimi</h2>
+
     <a href="https://instagram.com/fedetuli_/" target="_blank" class="btn btn-instagram">
         <i class="fab fa-instagram"></i> Seguimi su Instagram
     </a>
 
-    <a href="https://github.com/Tuli0070HTML" target="_blank" class="btn btn-github">
-        <i class="fab fa-github"></i> I miei progetti GitHub
+    <a href="https://www.torricellimi.edu.it" target="_blank" class="btn btn-github">
+        <i class="fas fa-school"></i> Scuola Torricelli Milano
     </a>
 
-    <a href="https://linkedin.com" target="_blank" class="btn btn-linkedin">
+    <a href="https://www.linkedin.com/in/federico-tulipano-597a40410" target="_blank" class="btn btn-linkedin">
         <i class="fab fa-linkedin"></i> Profilo Professionale
     </a>
 
     <a href="https://tiktok.com/@federicotulipano" target="_blank" class="btn btn-tiktok">
         <i class="fab fa-tiktok"></i> Seguimi su TikTok
     </a>
+</section>
 
-    <a href="mailto:feddix6117@gmail.com" class="btn btn-email">
-        <i class="fas fa-envelope"></i> Inviami una Email
-    </a>
+<!-- TABELLA CORRETTA -->
+<section class="schedule-section">
+    <h2><i class="fas fa-calendar-alt"></i> La Mia Settimana</h2>
+
+    <div class="schedule-container">
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Attività</th>
+                    <th>Orario</th>
+                    <th>Giorno</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Lezioni Scuola</td>
+                    <td>08:05 - 14:05</td>
+                    <td><i class="fas fa-book"></i> Lunedì</td>
+                </tr>
+
+                <tr>
+                    <td>Studio e Svago</td>
+                    <td>Dalle 16:00</td>
+                    <td><i class="fas fa-smile"></i> Lunedì</td>
+                </tr>
+
+                <tr>
+                    <td>Lezioni Scuola</td>
+                    <td>08:05 - 14:05</td>
+                    <td><i class="fas fa-book"></i> Martedì</td>
+                </tr>
+
+                <tr>
+                    <td>Studio e Svago</td>
+                    <td>Dalle 16:00</td>
+                    <td><i class="fas fa-smile"></i> Martedì</td>
+                </tr>
+
+                <tr>
+                    <td>Lezioni Scuola</td>
+                    <td>08:05 - 14:05</td>
+                    <td><i class="fas fa-book"></i> Mercoledì</td>
+                </tr>
+
+                <tr>
+                    <td>Studio e Svago</td>
+                    <td>Dalle 16:00</td>
+                    <td><i class="fas fa-smile"></i> Mercoledì</td>
+                </tr>
+
+                <tr>
+                    <td>Lezioni Scuola</td>
+                    <td>08:05 - 14:05</td>
+                    <td><i class="fas fa-book"></i> Giovedì</td>
+                </tr>
+
+                <tr>
+                    <td>Studio e Svago</td>
+                    <td>Dalle 16:00</td>
+                    <td><i class="fas fa-smile"></i> Giovedì</td>
+                </tr>
+
+                <tr>
+                    <td>Lezioni Scuola</td>
+                    <td>08:05 - 14:05</td>
+                    <td><i class="fas fa-book"></i> Venerdì</td>
+                </tr>
+
+                <tr>
+                    <td>Svago</td>
+                    <td>Dalle 16:00</td>
+                    <td><i class="fas fa-smile"></i> Venerdì</td>
+                </tr>
+
+                <tr>
+                    <td>Riposo e Studio</td>
+                    <td>Libero</td>
+                    <td><i class="fas fa-heart"></i> Sabato</td>
+                </tr>
+
+                <tr>
+                    <td>Riposo e Studio</td>
+                    <td>Libero</td>
+                    <td><i class="fas fa-heart"></i> Domenica</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="contact-section">
+    <h2><i class="fas fa-envelope"></i> Contattami</h2>
+
+    <form id="nomeForm">
+        <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required>
+        </div>
+
+        <div class="form-group">
+            <label for="campoEmail">Email:</label>
+            <input type="email" id="campoEmail" required>
+        </div>
+
+        <div class="form-group">
+            <label for="messaggio">Messaggio:</label>
+            <textarea id="messaggio" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-submit">
+            <i class="fas fa-paper-plane"></i> Invia Messaggio
+        </button>
+    </form>
+</section>
+
+<a href="#" class="btn btn-email">
+    <i class="fas fa-envelope"></i> Inviami una Email
+</a>
+
 </main>
 
 <footer>
@@ -162,29 +545,85 @@
 </footer>
 
 <script>
-    const pulsante = document.getElementById('theme-toggle');
-    const corpo = document.body;
+const btn = document.getElementById("theme-toggle");
+const form = document.getElementById("nomeForm");
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const temaSalvato = localStorage.getItem('tema');
-        if (temaSalvato === 'dark') {
-            corpo.classList.add('dark-mode');
-            pulsante.innerText = "☀️ Modalità Luce";
+document.addEventListener("DOMContentLoaded", () => {
+    const tema = localStorage.getItem("tema");
+
+    if (tema === "dark") {
+        document.body.classList.add("dark-mode");
+        btn.innerText = "☀️ Modalità Luce";
+    }
+
+    // EFFETTI JQUERY
+    // FadeIn delle sezioni
+    $("section").hide().fadeIn(800);
+
+    // Animazione dei bottoni al hover
+    $(".btn").hover(
+        function () {
+            $(this).addClass("btn-animated");
+        },
+        function () {
+            $(this).removeClass("btn-animated");
         }
-    });
+    );
 
-    pulsante.addEventListener('click', () => {
-        corpo.classList.toggle('dark-mode');
+    // SlideDown del form con effetto
+    $(".contact-section").slideDown(600);
 
-        if (corpo.classList.contains('dark-mode')) {
-            pulsante.innerText = "☀️ Modalità Luce";
-            localStorage.setItem('tema', 'dark');
-        } else {
-            pulsante.innerText = "🌙 Modalità Notte";
-            localStorage.setItem('tema', 'light');
-        }
+    // FadeIn della tabella
+    $(".schedule-table").hide().fadeIn(1000);
+
+    // Animazione dei titoli h2
+    $("h2").animate(
+        { opacity: 1, marginLeft: "0px" },
+        800
+    );
+});
+
+btn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        btn.innerText = "☀️ Modalità Luce";
+        localStorage.setItem("tema", "dark");
+    } else {
+        btn.innerText = "🌙 Modalità Notte";
+        localStorage.setItem("tema", "light");
+    }
+});
+
+// VALIDAZIONE EMAIL CON JAVASCRIPT
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("campoEmail").value.trim();
+    const messaggio = document.getElementById("messaggio").value.trim();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (nome === "" || email === "" || messaggio === "") {
+        alert("❌ Tutti i campi sono obbligatori!");
+        return;
+    }
+
+    if (!emailRegex.test(email)) {
+        alert("❌ Inserisci un'email valida! (esempio: nome@dominio.com)");
+        document.getElementById("campoEmail").focus();
+        return;
+    }
+
+    alert(`✅ Messaggio inviato con successo!\n\nGrazie ${nome}, ti risponderò presto a ${email}`);
+    
+    // EFFETTO JQUERY: FadeOut del form dopo invio
+    $(form).fadeOut(500, function () {
+        form.reset();
+        $(form).fadeIn(500);
     });
+});
 </script>
-
 </body>
 </html>
